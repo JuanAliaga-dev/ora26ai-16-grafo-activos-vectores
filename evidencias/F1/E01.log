@@ -1,0 +1,78 @@
+== EVIDENCIA proyecto=16 alumno=E002 hora=2026-12-18T17:47:56Z origen=F1-infraestructura
+== EVIDENCIA contenedor=f9b9de7b1a84 pdb=IAPDB dbid=1509902213 arranque=2026-12-18T17:44:31 scn=3114101
+
+=== 1. CONTENEDOR DOCKER ===
+CONTAINER ID   IMAGE                                                STATUS                   PORTS                      NAMES
+f9b9de7b1a84   container-registry.oracle.com/database/free:latest   Up 3 minutes (healthy)   127.0.0.1:1516->1521/tcp   oraia-16
+
+=== 2. VOLUMEN PERSISTENTE ===
+oraia-16-data -> /opt/oracle/oradata
+
+
+=== 3. ESTADO DE ORACLE ===
+=== VERSION DE ORACLE ===
+
+BANNER_FULL
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+=== ESTADO DE LA CDB ===
+
+NAME		     OPEN_MODE		  LOG_MODE
+-------------------- -------------------- ------------
+FREE		     READ WRITE 	  ARCHIVELOG
+=== PDB DISPONIBLES ===
+
+    CON_ID CON_NAME			  OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+	 2 PDB$SEED			  READ ONLY  NO
+	 3 FREEPDB1			  READ WRITE NO
+	 4 IAPDB			  READ WRITE NO
+=== ESTADO PERSISTENTE DE IAPDB ===
+
+CON_NAME	     STATE
+-------------------- --------------
+IAPDB		     OPEN
+=== PDB ACTUAL ===
+
+CON_NAME
+------------------------------
+IAPDB
+=== ADMINISTRADOR ===
+
+USERNAME	     ACCOUNT_STATUS
+-------------------- --------------------
+IA_ADMIN	     OPEN
+
+=== 4. LISTENER ===
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=0.0.0.0)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=0.0.0.0)(PORT=1521)))
+Service "55e54f210f100828e0630b00580adfd0" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "62ecf8218cfa0303e063020011acab84" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREE" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "FREEXDB" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+Service "iapdb" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
+
+=== 5. VERIFICACION AUTOMATICA ===
+=== SolarSur - Verificacion del entorno ===
+[1/5] Comprobando contenedor...
+PASS: contenedor healthy.
+[2/5] Comprobando volumen persistente...
+PASS: volumen oraia-16-data.
+[3/5] Comprobando IAPDB y SAVE STATE...
+PASS: IAPDB abierta y estado guardado.
+[4/5] Comprobando listener...
+PASS: servicio IAPDB registrado.
+[5/5] Comprobando conexion de IA_ADMIN...
+PASS: conexion IA_ADMIN@IAPDB.
+======================================
+RESULTADO: 5/5 comprobaciones superadas
+======================================
