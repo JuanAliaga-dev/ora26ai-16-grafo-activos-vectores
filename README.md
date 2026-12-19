@@ -40,13 +40,32 @@ rendimiento y recuperación dentro de Oracle AI Database 26ai Free.
 
 ## Despliegue y verificación
 
-Procedimiento previsto para la fase F1.
+Requisitos: Ubuntu sobre WSL 2, Docker, Git y Python 3.
 
-1. Clonar el repositorio.
-2. Copiar config/.env.example como config/.env.
-3. Configurar las credenciales locales.
-4. Ejecutar bash scripts/desplegar.sh.
-5. Ejecutar bash scripts/verificar.sh.
+1. Clonar el repositorio y acceder a su directorio.
+2. Ejecutar `cp config/.env.example config/.env`.
+3. Ejecutar `chmod 600 config/.env`.
+4. Configurar ORACLE_PWD y PDB_ADMIN_PWD en config/.env.
+5. Utilizar contraseñas alfanuméricas robustas de 12 a 30 caracteres.
+6. Ejecutar `bash scripts/desplegar.sh`.
+7. Ejecutar `bash scripts/verificar.sh`.
+8. Generar E01 mediante `bash scripts/evidencia-f1.sh E002` o E028.
+
+El despliegue crea el contenedor, el volumen persistente y la PDB
+IAPDB. Si estos recursos ya existen, se reutilizan.
+
+## Evidencias
+
+- [E01 - Infraestructura Oracle](evidencias/F1/E01.log)
+- [E01 - Despliegue limpio](evidencias/F1/E01-despliegue-limpio.log)
+
+La infraestructura se ha validado en dos escenarios:
+
+- Entorno original tras reiniciar el contenedor y comprobar SAVE STATE.
+- Despliegue desde cero en un contenedor y volumen independientes.
+
+Ambos escenarios han superado las cinco comprobaciones automáticas.
+
 
 ## Flujo de trabajo
 
@@ -56,4 +75,4 @@ Las credenciales locales se mantienen fuera del control de versiones.
 
 ## Estado
 
-H1 - Análisis y diseño en desarrollo.
+F1 - Infraestructura Oracle implementada y en validación.
