@@ -1,0 +1,37 @@
+# Configuración privada y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.wallet
+
+# Oracle Database
+*.dbf
+*.ctl
+*.dmp
+*.arc
+*.trc
+*.trm
+*.bkp
+
+# Copias de seguridad
+backups/
+backup/
+exports/
+
+# Datos sintéticos generados
+datos/generados/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Entorno de desarrollo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
