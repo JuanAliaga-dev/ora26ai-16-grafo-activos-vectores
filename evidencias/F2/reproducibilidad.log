@@ -1,0 +1,25 @@
+========================================================================
+SolarSur - Proyecto 16 | F2 · Evidencia R04 - Verificacion de reproducibilidad (seed=42)
+========================================================================
+Estudiante : E028
+Fecha UTC  : 2026-12-19T20:20:15Z
+Rama Git   : f2-modelo-datos (8d1393f)
+Contenedor : oraia-16 \vert{} PDB:IAPDB
+Oracle     : Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+========================================================================
+
+Ejecutando segunda generacion independiente con seed=42 en directorio temporal...
+
+ARCHIVO                          ESTADO   SHA-256
+------------------------------------------------------------------------------------------------------------
+activos.csv                      OK       3a0f26f07eb0f97b8a76787880d31379efab1d6e9cd52b45b3fbf3a631c171da
+contratos.csv                    OK       5099d4feb512b3981d91337ad2646cc4c096e4e3fd1589fac8d9f6496f337333
+partes_averia.csv                OK       191634bfebdeca86a4f47ac9ac1105428b83532cb23cb56bc587e5deb8aae16f
+partes_referencia.csv            OK       e7b194a0a749294acbe7cfa3600ed71829fc11900d0884db0922bc86dfb2dac9
+relaciones.csv                   OK       d1e46b4202e493cb6eca574328b64a2fa4cd7be24f4ae98f0ec223fdeca1aa38
+tests/anomalias_esperadas.csv    OK       253d01e5cb5e38f78209d7b9db7d5b97fc2858fb10120ebc8098f50574ba05a3
+tests/averias.csv                OK       533f18f4f65e44e0835c952f82ad695b11e71fd274cde28b59b6118516113b50
+tests/preguntas.csv              OK       878f8b73fd5ba96e8e836e3e2521e5d80888da3ce173d5a5b1cd447e5cecccf9
+usuario_planta.csv               OK       503fa7e86d51b2f8fa44a32703c937c9f0e1c5d140f3a43496225b48a9c48ad0
+
+RESULTADO R04: PASS (9/9 archivos con hash SHA-256 identico)

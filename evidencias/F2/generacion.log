@@ -1,0 +1,45 @@
+========================================================================
+SolarSur - Proyecto 16 | F2 · Evidencia R03 - Generacion sintetica (seed=42)
+========================================================================
+Estudiante : E028
+Fecha UTC  : 2026-12-19T20:20:15Z
+Rama Git   : f2-modelo-datos (8d1393f)
+Contenedor : oraia-16 \vert{} PDB:IAPDB
+Oracle     : Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+========================================================================
+
+Comando: .venv/bin/python datos/generar.py --escala full --seed 42 --out-dir datos/generados --tests-dir tests
+
+{
+  "escala": "full",
+  "seed": 42,
+  "plantas": 40,
+  "inversores": 400,
+  "strings": 8000,
+  "paneles": 191560,
+  "activos_total": 200000,
+  "plt_001_paneles": 5000,
+  "relaciones_total": 199957,
+  "contratos_total": 120,
+  "partes_total": 15000,
+  "usuario_planta_total": 15,
+  "anomalias_total": 10,
+  "checksums": {
+    "activos.csv": "3a0f26f07eb0f97b8a76787880d31379efab1d6e9cd52b45b3fbf3a631c171da",
+    "relaciones.csv": "d1e46b4202e493cb6eca574328b64a2fa4cd7be24f4ae98f0ec223fdeca1aa38",
+    "contratos.csv": "5099d4feb512b3981d91337ad2646cc4c096e4e3fd1589fac8d9f6496f337333",
+    "partes_averia.csv": "191634bfebdeca86a4f47ac9ac1105428b83532cb23cb56bc587e5deb8aae16f",
+    "usuario_planta.csv": "503fa7e86d51b2f8fa44a32703c937c9f0e1c5d140f3a43496225b48a9c48ad0",
+    "partes_referencia.csv": "e7b194a0a749294acbe7cfa3600ed71829fc11900d0884db0922bc86dfb2dac9",
+    "tests/averias.csv": "533f18f4f65e44e0835c952f82ad695b11e71fd274cde28b59b6118516113b50",
+    "tests/preguntas.csv": "878f8b73fd5ba96e8e836e3e2521e5d80888da3ce173d5a5b1cd447e5cecccf9",
+    "tests/anomalias_esperadas.csv": "253d01e5cb5e38f78209d7b9db7d5b97fc2858fb10120ebc8098f50574ba05a3"
+  }
+}
+
+=== RECUENTO DE FILAS EN tests/ (sin cabecera) ===
+  tests/averias.csv                  50 casos
+  tests/preguntas.csv               120 casos
+  tests/anomalias_esperadas.csv      10 casos
+
+RESULTADO R03: PASS (datos 100% sinteticos generados sin informacion personal real)
