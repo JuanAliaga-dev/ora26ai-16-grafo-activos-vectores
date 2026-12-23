@@ -50,8 +50,8 @@ incorporarán al repositorio durante las fases de construcción.
 |---|---|---|---|---|---|
 | R01 | Entorno independiente | Contenedor oraia-16 con volumen propio y puerto 1516 | T5 | F1 | [E01 - Verificada](../evidencias/F1/E01.log) |
 | R02 | Base de datos específica | Crear IAPDB y guardar su estado de apertura | T5 | F1 | [E01 - Verificada](../evidencias/F1/E01.log) |
-| R03 | Datos exclusivamente sintéticos | Generación local sin información personal real | T5 | F2 | evidencias/F2/generacion.log |
-| R04 | Reproducibilidad | Verificar dos generaciones con la misma semilla | T5 | F2 | evidencias/F2/reproducibilidad.log |
+| R03 | Datos exclusivamente sintéticos | Generación local sin información personal real | T5 | F2 | [E02 - Generación](../evidencias/F2/generacion.log) |
+| R04 | Reproducibilidad | Verificar dos generaciones con la misma semilla | T5 | F2 | [E02 - Reproducibilidad](../evidencias/F2/reproducibilidad.log) |
 | R05 | Mínimo de 100 pruebas de IA | Preparar conjunto de evaluación con respuestas esperadas | T10 | F2, F4 | evidencias/F4/evaluacion.log |
 | R06 | Tres usuarios por actor y 20 pruebas | Crear nueve cuentas de prueba y ejecutar diez accesos permitidos y diez denegados | T7 | F7 | evidencias/F7/accesos.log |
 | R07 | Recuperación del volumen completo | Restaurar inventario, partes, vectores y objetos necesarios | T9 | F8 | evidencias/F8/restauracion.log |

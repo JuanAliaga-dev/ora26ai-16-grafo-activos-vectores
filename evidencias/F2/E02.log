@@ -1,0 +1,97 @@
+========================================================================
+SolarSur - Proyecto 16 | F2 · Evidencia E02 - Modelo, carga masiva, estadisticas y calidad
+========================================================================
+Estudiante : E028
+Fecha UTC  : 2026-12-19T20:20:15Z
+Rama Git   : f2-modelo-datos (8d1393f)
+Contenedor : oraia-16 \vert{} PDB:IAPDB
+Oracle     : Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+========================================================================
+
+=== 1. CARGA POR LOTES (5.000 FILAS) + DBMS_STATS ===
+=== SolarSur · Carga por lotes en SOLAR_OWNER@127.0.0.1:1516/IAPDB (lote=5000) ===
+Conectado correctamente: SOLAR_OWNER@IAPDB
+Limpiando datos previos con TRUNCATE (deshabilitando/rehabilitando FKs)...
+  ACTIVOS              200000 filas |   1.49 s (    134248 filas/s)
+  RELACIONES           199957 filas |   2.25 s (     88855 filas/s)
+  CONTRATOS               120 filas |   0.01 s (     15225 filas/s)
+  PARTES_AVERIA         15000 filas |   0.26 s (     57055 filas/s)
+  USUARIO_PLANTA           15 filas |   0.01 s (      1798 filas/s)
+Tiempo total de carga: 18.14 s
+Actualizando estadísticas (DBMS_STATS.GATHER_SCHEMA_STATS)...
+Estadísticas actualizadas en 1.57 s
+
+=== RECUENTOS VERIFICADOS ===
+  ACTIVOS                200000
+  RELACIONES             199957
+  CONTRATOS                 120
+  PARTES_AVERIA           15000
+  VECTORES_AVERIA             0
+  USUARIO_PLANTA             15
+
+=== SEGMENTOS POR TABLESPACE (MB) ===
+  TS_INDICES            29.50 MB
+  TS_NEGOCIO            32.13 MB
+  TOTAL                 61.63 MB
+
+=== 2. VERIFICACION DE ESQUEMA, SEGMENTOS Y CALIDAD EN ORACLE ===
+--- Tablas, tablespaces y estadisticas ---
+  ACTIVOS            TS_NEGOCIO   row_mov=ENABLED  num_rows=  200000 analyzed=2026-12-19 20:20:39
+  CONTRATOS          TS_NEGOCIO   row_mov=DISABLED num_rows=     120 analyzed=2026-12-19 20:20:39
+  PARTES_AVERIA      TS_NEGOCIO   row_mov=DISABLED num_rows=   15000 analyzed=2026-12-19 20:20:39
+  RELACIONES         TS_NEGOCIO   row_mov=ENABLED  num_rows=  199957 analyzed=2026-12-19 20:20:39
+  USUARIO_PLANTA     TS_NEGOCIO   row_mov=DISABLED num_rows=      15 analyzed=2026-12-19 20:20:40
+  VECTORES_AVERIA    TS_IA        row_mov=DISABLED num_rows=       0 analyzed=2026-12-19 20:20:40
+
+--- Indices existentes (linea base F5: solo PK/UK + LOB VECTOR) ---
+  PK_ACTIVOS                 ACTIVOS          UNIQUE    TS_INDICES
+  UK_ACTIVOS_CODIGO          ACTIVOS          UNIQUE    TS_INDICES
+  PK_CONTRATOS               CONTRATOS        UNIQUE    TS_INDICES
+  UK_CONTRATOS_CODIGO        CONTRATOS        UNIQUE    TS_INDICES
+  PK_PARTES_AVERIA           PARTES_AVERIA    UNIQUE    TS_INDICES
+  PK_RELACIONES              RELACIONES       UNIQUE    TS_INDICES
+  UQ_RELACIONES_PAR          RELACIONES       UNIQUE    TS_INDICES
+  PK_USUARIO_PLANTA          USUARIO_PLANTA   UNIQUE    TS_INDICES
+  PK_VECTORES_AVERIA         VECTORES_AVERIA  UNIQUE    TS_INDICES
+  SYS_IL0000073135C00002$$   VECTORES_AVERIA  UNIQUE    TS_IA
+
+--- Restricciones activas (ENABLED) por tipo ---
+  tipo=C  total=40
+  tipo=P  total=6
+  tipo=R  total=6
+  tipo=U  total=3
+
+--- Distribucion de activos por tipo ---
+  PLANTA           40 activos |     81191.41 kW
+  INVERSOR        400 activos |     81191.41 kW
+  STRING         8000 activos |     95805.86 kW
+  PANEL        191560 activos |     95805.86 kW
+
+--- Escenario limite PLT-001: 5000 paneles (objetivo: 5000) ---
+
+--- Anomalias sembradas: huerfanos ---
+  PANEL      5 huerfanos
+  STRING     2 huerfanos
+
+--- Anomalias sembradas: aristas de ciclo no jerarquicas ---
+  INVERSOR_STRING  STRING -> STRING (2 aristas)
+  PLANTA_INVERSOR  INVERSOR -> PLANTA (1 aristas)
+  STRING_PANEL     PANEL -> INVERSOR (1 aristas)
+
+--- Espacio por segmento (limite proyecto: < 1024 MB) ---
+  ACTIVOS                    TABLE          TS_NEGOCIO     18.00 MB
+  UK_ACTIVOS_CODIGO          INDEX          TS_INDICES     11.00 MB
+  UQ_RELACIONES_PAR          INDEX          TS_INDICES     10.00 MB
+  RELACIONES                 TABLE          TS_NEGOCIO      8.00 MB
+  PARTES_AVERIA              TABLE          TS_NEGOCIO      6.00 MB
+  PK_ACTIVOS                 INDEX          TS_INDICES      4.00 MB
+  PK_RELACIONES              INDEX          TS_INDICES      4.00 MB
+  PK_PARTES_AVERIA           INDEX          TS_INDICES      0.31 MB
+  PK_USUARIO_PLANTA          INDEX          TS_INDICES      0.06 MB
+  PK_CONTRATOS               INDEX          TS_INDICES      0.06 MB
+  UK_CONTRATOS_CODIGO        INDEX          TS_INDICES      0.06 MB
+  CONTRATOS                  TABLE          TS_NEGOCIO      0.06 MB
+  USUARIO_PLANTA             TABLE          TS_NEGOCIO      0.06 MB
+  TOTAL SEGMENTOS: 61.61 MB
+
+RESULTADO E02: PASS (modelo verificado, 200.000 activos y 15.000 partes cargados, < 1 GB)
