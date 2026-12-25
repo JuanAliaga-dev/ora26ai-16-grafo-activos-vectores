@@ -300,7 +300,7 @@ siguientes registros.
 
 | ADR | Tema | Estado |
 |---|---|---|
-| ADR-001 | Organización física | Propuesta |
+| ADR-001 | Organización física | Aceptado |
 | ADR-002 | Solución de IA | Propuesta |
 | ADR-003 | Rendimiento | Propuesta |
 | ADR-004 | Concurrencia | Propuesta |
