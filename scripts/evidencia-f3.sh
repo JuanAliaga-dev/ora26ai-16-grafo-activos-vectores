@@ -342,6 +342,11 @@ fi
 
 echo "RESULTADO E03: PASS" | tee -a "$TEMPORAL"
 
+if [[ "${2:-}" == "--solo-verificar" ]]; then
+    echo "Verificacion completada sin modificar evidencias."
+    exit 0
+fi
+
 cp "$TEMPORAL" "$DESTINO"
 
 echo "Evidencia guardada en $DESTINO"

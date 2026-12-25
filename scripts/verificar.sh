@@ -127,3 +127,67 @@ echo "PASS: conexion IA_ADMIN@IAPDB."
 echo "======================================"
 echo "RESULTADO: 5/5 comprobaciones superadas"
 echo "======================================"
+
+if [[ "${1:-}" == "--solo-f1" ]]; then
+    exit 0
+fi
+
+echo "=== F2 - Verificacion del modelo ==="
+
+if [[ ! -x .venv/bin/python ]]; then
+    echo "ERROR: Entorno Python no disponible."
+    exit 1
+fi
+
+.venv/bin/python datos/verificar_f2.py --db
+
+echo "=== F2 - Comprobacion de volumen minimo ==="
+
+docker exec -i "$ORACLE_CONTAINER" sqlplus -s / as sysdba <<'SQL'
+WHENEVER SQLERROR EXIT FAILURE
+WHENEVER OSERROR EXIT FAILURE
+
+SET FEEDBACK OFF
+SET SQLBLANKLINES ON
+
+ALTER SESSION SET CONTAINER = IAPDB;
+
+SET SERVEROUTPUT ON SIZE UNLIMITED
+
+DECLARE
+    v_activos NUMBER;
+    v_partes NUMBER;
+    v_plantas NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_activos
+    FROM solar_owner.activos;
+
+    SELECT COUNT(*) INTO v_partes
+    FROM solar_owner.partes_averia;
+
+    SELECT COUNT(*) INTO v_plantas
+    FROM solar_owner.activos
+    WHERE tipo = 'PLANTA';
+
+    IF v_activos < 200000
+       OR v_partes < 15000
+       OR v_plantas < 40 THEN
+        RAISE_APPLICATION_ERROR(
+            -20001,
+            'Volumen inferior al requerido por SolarSur'
+        );
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('PASS: volumen minimo de F2 verificado.');
+END;
+/
+EXIT SUCCESS
+SQL
+
+echo "=== F3 - Verificacion de la operacion ==="
+
+bash scripts/evidencia-f3.sh "$ESTUDIANTE_A" --solo-verificar
+
+echo "=========================================="
+echo "RESULTADO GLOBAL: F1, F2 Y F3 SUPERADAS"
+echo "=========================================="
