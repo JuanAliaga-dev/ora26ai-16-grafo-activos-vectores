@@ -300,7 +300,7 @@ siguientes registros.
 
 | ADR | Tema | Estado |
 |---|---|---|
-| ADR-001 | Organización física | Propuesta |
+| ADR-001 | Organización física | Aceptado |
 | ADR-002 | Solución de IA | Propuesta |
 | ADR-003 | Rendimiento | Propuesta |
 | ADR-004 | Concurrencia | Propuesta |
@@ -309,3 +309,219 @@ siguientes registros.
 
 Las propuestas deberán revisarse conjuntamente y contrastarse
 mediante las pruebas correspondientes antes de su aceptación.
+
+## 9. Previsión de capacidad y crecimiento (F3)
+
+### 9.1. Objetivo
+
+El objetivo es anticipar las necesidades de almacenamiento de
+SolarSur, identificar los primeros límites de capacidad y
+establecer medidas preventivas antes de que el servicio
+pueda verse afectado.
+
+La estimación utiliza las mediciones obtenidas el 25/12/2026
+sobre la PDB IAPDB con el volumen completo de datos de F2.
+
+Las cifras de almacenamiento se expresan en MB binarios
+(1 MB = 1.048.576 bytes) y se redondean para su presentación.
+
+### 9.2. Capacidad instalada
+
+Se han configurado tres tablespaces permanentes con crecimiento
+automático deshabilitado y cuotas específicas para SOLAR_OWNER.
+
+| Tablespace | Capacidad | Uso actual | Libre | Ocupación |
+|---|---:|---:|---:|---:|
+| TS_NEGOCIO | 400 MB | 100,06 MB | 299,94 MB | 25,02 % |
+| TS_IA | 250 MB | 6,06 MB | 243,94 MB | 2,43 % |
+| TS_INDICES | 200 MB | 35,63 MB | 164,38 MB | 17,81 % |
+| Total | 850 MB | 141,75 MB | 708,26 MB | 16,68 % |
+
+Las pequeñas diferencias entre totales se deben al redondeo
+de las mediciones individuales.
+
+El crecimiento automático se mantiene deshabilitado para
+controlar el consumo y exigir una decisión administrativa
+explícita antes de ampliar los archivos.
+
+### 9.3. Ocupación real de los segmentos
+
+La consulta de DBA_SEGMENTS identifica 13 segmentos
+pertenecientes a SOLAR_OWNER.
+
+| Categoría | Espacio asignado |
+|---|---:|
+| Tablas de negocio | 32,13 MB |
+| Índices | 29,56 MB |
+| Segmentos vectoriales | 0 MB |
+| Total | 61,69 MB |
+
+La diferencia entre el espacio ocupado de los tablespaces
+y el asignado a segmentos se explica principalmente por
+el espacio interno de gestión de los datafiles.
+
+La diferencia entre BYTES y USER_BYTES de DBA_DATA_FILES
+asciende aproximadamente a 79,97 MB.
+
+Se ha comprobado igualmente que no existen objetos en la
+papelera asociados a los tres tablespaces.
+
+Los segmentos del proyecto se encuentran por debajo del
+límite académico de 1 GB. Esta comprobación deberá repetirse
+después de incorporar los vectores e índices adicionales.
+
+### 9.4. Hipótesis de crecimiento
+
+El caso no establece una tasa mensual de nuevas averías.
+Se adoptan dos escenarios de planificación para analizar
+la sensibilidad de la capacidad disponible.
+
+| Escenario | Nuevos partes mensuales |
+|---|---:|
+| Ordinario | 5.000 |
+| Intensivo | 15.000 |
+
+Se mantienen las siguientes hipótesis:
+
+- Inventario estable de 200.000 activos.
+- Número de contratos y relaciones estable.
+- Conservación del histórico de averías sin purgas.
+- Un vector por cada parte de avería.
+- Vectores de 384 dimensiones en formato FLOAT32.
+- Distribución de tamaños similar a los datos iniciales.
+- Crecimiento lineal como aproximación de planificación.
+
+Los escenarios son hipótesis de dimensionamiento y deberán
+contrastarse con la evolución real del servicio.
+
+### 9.5. Cálculo del crecimiento mensual
+
+Las mediciones realizadas sobre 15.000 partes históricos son:
+
+| Segmento | Tamaño |
+|---|---:|
+| PARTES_AVERIA | 6 MB |
+| PK_PARTES_AVERIA | 0,375 MB |
+| Total | 6,375 MB |
+
+El crecimiento estimado de las tablas de partes y su clave
+primaria se calcula mediante la siguiente expresión:
+
+G_negocio = (6,375 / 15.000) × nuevos_partes
+
+Cada vector FLOAT32 necesita 4 bytes por dimensión.
+
+Tamaño_vector = 384 × 4 = 1.536 bytes
+
+G_vectorial = (1.536 × nuevos_partes) / 1.048.576
+
+G_total = G_negocio + G_vectorial
+
+| Concepto | Ordinario | Intensivo |
+|---|---:|---:|
+| Partes e índice asociado | 2,13 MB/mes | 6,38 MB/mes |
+| Contenido vectorial | 7,32 MB/mes | 21,97 MB/mes |
+| Crecimiento total | 9,45 MB/mes | 28,35 MB/mes |
+
+La carga inicial de los 15.000 vectores históricos supondrá
+aproximadamente 21,97 MB adicionales de contenido vectorial.
+
+La ocupación inicial proyectada de segmentos tras esta carga
+será de aproximadamente 83,66 MB.
+
+El cálculo vectorial representa exclusivamente el contenido
+numérico de los vectores. Quedan pendientes de medición la
+sobrecarga de almacenamiento, los índices vectoriales, las
+claves adicionales y el espacio auxiliar de las fases F4 y F5.
+
+### 9.6. Horizonte de agotamiento
+
+Se utiliza la siguiente expresión, redondeando al entero
+superior y empleando los valores sin redondear:
+
+Mes de agotamiento = techo((capacidad - ocupación inicial)
+                         / crecimiento mensual)
+
+Para el límite académico se consideran 1.024 MB y para
+Oracle Database Free se adopta una referencia de 12.288 MB
+de datos de usuario.
+
+| Límite | Ordinario | Intensivo |
+|---|---:|---:|
+| 1 GB del proyecto | Mes 100 | Mes 34 |
+| 12 GB de Oracle Free | Mes 1.292 | Mes 431 |
+
+Estas proyecciones globales son teóricas. Suponen que se
+amplían previamente los tablespaces y que la capacidad de
+datos de usuario de Oracle Free está disponible para SolarSur.
+El consumo de otros esquemas y PDB reduciría dicho horizonte.
+
+### 9.7. Identificación del primer cuello de botella
+
+TS_IA dispone inicialmente de 250 MB, de los que 243,94 MB
+permanecen libres antes de introducir los vectores.
+
+Tras incorporar el contenido vectorial de los 15.000 partes
+históricos se estima una ocupación inicial de 28,04 MB,
+incluyendo el espacio actualmente ocupado del tablespace.
+
+| Umbral de TS_IA | Capacidad | Ordinario | Intensivo |
+|---|---:|---:|---:|
+| Advertencia | 200 MB (80 %) | Mes 24 | Mes 8 |
+| Crítico | 225 MB (90 %) | Mes 27 | Mes 9 |
+| Agotamiento | 250 MB (100 %) | Mes 31 | Mes 11 |
+
+El primer límite operativo previsto corresponde a TS_IA,
+antes de alcanzar el límite general de Oracle Free.
+
+Los plazos podrían reducirse al incorporar los costes reales
+de almacenamiento vectorial y los índices de búsqueda.
+
+### 9.8. Medidas preventivas
+
+Se establece la siguiente política de operación:
+
+| Ocupación | Estado | Actuación |
+|---|---|---|
+| Inferior al 80 % | Normal | Monitorización periódica |
+| Desde el 80 % | Advertencia | Revisar tendencia y planificar ampliación |
+| Desde el 90 % | Crítico | Intervención prioritaria y revisión de cargas |
+
+Los umbrales se han configurado mediante
+DBMS_SERVER_ALERT.SET_THRESHOLD sobre los tres tablespaces.
+
+Antes de ampliar un tablespace se comprobará la cuota del
+propietario, el espacio disponible, el tamaño de los segmentos
+y el cumplimiento de los límites del proyecto.
+
+Se propone revisar mensualmente la evolución del consumo
+y recalcular la previsión tras finalizar F4 y F5.
+
+### 9.9. Mantenimiento y supervisión
+
+El job JOB_SOLAR_ESTADISTICAS se ejecuta diariamente a las
+03:00, en la zona horaria Europe/Madrid, mediante DBMS_SCHEDULER.
+
+Utiliza DBMS_STATS.GATHER_SCHEMA_STATS con GATHER AUTO para
+actualizar las estadísticas que Oracle considere necesarias.
+
+La primera ejecución de prueba finalizó correctamente el
+25/12/2026, con una duración de dos segundos y código de error 0.
+
+El script sql/salud.sql permite comprobar el estado de la PDB,
+la ocupación, los umbrales, las cuentas, las sesiones, los
+bloqueos, el mantenimiento, los objetos inválidos y las alertas.
+
+La ejecución programada requiere que la instancia y la PDB
+estén disponibles y que el Scheduler esté operativo.
+
+### 9.10. Fuentes de las mediciones
+
+- DBA_DATA_FILES y DBA_FREE_SPACE.
+- DBA_SEGMENTS y DBA_TABLES.
+- DBA_TABLESPACE_USAGE_METRICS.
+- DBA_TABLESPACE_THRESHOLDS.
+- DBA_SCHEDULER_JOBS y DBA_SCHEDULER_JOB_RUN_DETAILS.
+- DBA_OUTSTANDING_ALERTS.
+- Scripts SQL de operación de la fase F3.
+- Evidencias de operación del directorio evidencias/F3/.

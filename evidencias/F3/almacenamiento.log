@@ -1,0 +1,227 @@
+== EVIDENCIA proyecto=16 alumno=E002 hora=2026-12-25T09:31:55Z origen=F3-operacion
+== EVIDENCIA contenedor=f9b9de7b1a84 pdb=IAPDB dbid=1509902213 arranque=2026-12-25T08:46:58 scn=4248627
+
+============================================================
+SOLARSUR - E03 - ORGANIZACION DE LA OPERACION
+============================================================
+Rama: f3-organizacion-operacion
+Commit: 95dca68
+Contenedor: oraia-16
+
+=== E03.1 - TABLESPACES Y CONFIGURACION ===
+
+TABLESPACE_NAME      STATUS      TOTAL_MB    UTIL_MB AUT
+-------------------- --------- ---------- ---------- ---
+TS_IA                ONLINE           250     243.97 NO
+TS_INDICES           ONLINE           200     193.97 NO
+TS_NEGOCIO           ONLINE           400     332.09 NO
+
+=== E03.2 - CUENTAS DE SERVICIO ===
+
+USERNAME             ACCOUNT_STATUS         DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE
+-------------------- ---------------------- -------------------- ------------------------------
+SOLAR_APP            OPEN                   TS_NEGOCIO           TEMP
+SOLAR_OPS            OPEN                   TS_NEGOCIO           TEMP
+SOLAR_OWNER          OPEN                   TS_NEGOCIO           TEMP
+
+=== E03.3 - CUOTAS POR USUARIO ===
+
+USERNAME             TABLESPACE_NAME        USADO_MB CUOTA_MB
+-------------------- -------------------- ---------- ----------------------------------------
+SOLAR_APP            TS_IA                         0 0
+SOLAR_APP            TS_INDICES                    0 0
+SOLAR_APP            TS_NEGOCIO                    0 0
+SOLAR_OPS            TS_IA                         0 0
+SOLAR_OPS            TS_INDICES                    0 0
+SOLAR_OPS            TS_NEGOCIO                    0 0
+SOLAR_OWNER          TS_IA                         0 250
+SOLAR_OWNER          TS_INDICES                29.56 200
+SOLAR_OWNER          TS_NEGOCIO                32.13 400
+
+=== E03.4 - ROLES ASIGNADOS ===
+
+GRANTEE              GRANTED_ROLE              DEF
+-------------------- ------------------------- ---
+SOLAR_APP            ROL_SOLAR_APP             YES
+SOLAR_OPS            ROL_SOLAR_OPS             YES
+
+=== E03.5 - PRIVILEGIOS DE SISTEMA ===
+
+GRANTEE              PRIVILEGE
+-------------------- -----------------------------------
+SOLAR_APP            CREATE SESSION
+SOLAR_OPS            CREATE SESSION
+SOLAR_OWNER          CREATE JOB
+SOLAR_OWNER          CREATE PROCEDURE
+SOLAR_OWNER          CREATE SEQUENCE
+SOLAR_OWNER          CREATE SESSION
+SOLAR_OWNER          CREATE TABLE
+SOLAR_OWNER          CREATE TRIGGER
+SOLAR_OWNER          CREATE VIEW
+
+=== E03.6 - PERMISOS SOBRE OBJETOS ===
+
+GRANTEE              OWNER                                                                                                                            TABLE_NAME
+-------------------- -------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------
+PRIVILEGE
+-----------------------------------
+ROL_SOLAR_OPS        SYS                                                                                                                              DBA_DATA_FILES
+SELECT
+
+ROL_SOLAR_OPS        SYS                                                                                                                              DBA_FREE_SPACE
+SELECT
+
+ROL_SOLAR_OPS        SYS                                                                                                                              DBA_TABLESPACE_USAGE_METRICS
+SELECT
+
+
+=== E03.7 - SEGMENTOS DEL PROYECTO ===
+
+SEGMENT_NAME                     SEGMENT_TYPE         TABLESPACE_NAME              MB
+-------------------------------- -------------------- -------------------- ----------
+ACTIVOS                          TABLE                TS_NEGOCIO                   18
+UK_ACTIVOS_CODIGO                INDEX                TS_INDICES                   11
+UQ_RELACIONES_PAR                INDEX                TS_INDICES                   10
+RELACIONES                       TABLE                TS_NEGOCIO                    8
+PARTES_AVERIA                    TABLE                TS_NEGOCIO                    6
+PK_ACTIVOS                       INDEX                TS_INDICES                    4
+PK_RELACIONES                    INDEX                TS_INDICES                    4
+PK_PARTES_AVERIA                 INDEX                TS_INDICES                 .375
+USUARIO_PLANTA                   TABLE                TS_NEGOCIO                 .063
+CONTRATOS                        TABLE                TS_NEGOCIO                 .063
+PK_CONTRATOS                     INDEX                TS_INDICES                 .063
+UK_CONTRATOS_CODIGO              INDEX                TS_INDICES                 .063
+PK_USUARIO_PLANTA                INDEX                TS_INDICES                 .063
+
+=== E03.8 - VALIDACIONES AUTOMATICAS ===
+PASS: tres tablespaces ONLINE.
+PASS: tres cuentas de servicio.
+PASS: cuotas de propietario correctas.
+PASS: roles de servicio asignados.
+PASS: segmentos inferiores a 1 GB: 61.69 MB.
+PASS: job habilitado y ejecutado.
+PASS: alertas del 80% y 90%.
+
+=== E03.9 - INFORME ADMINISTRATIVO DE SALUD ===
+============================================================
+SOLARSUR - INFORME DE SALUD DEL SERVICIO
+============================================================
+
+FECHA				 CONTENEDOR	 USUARIO
+-------------------------------- --------------- --------------------
+25/12/2026 10:31:55		 IAPDB		 SYS
+
+=== 1. ESTADO DE LA BASE DE DATOS ===
+
+NAME		   OPEN_MODE	      RESTRICTED   ESTADO
+------------------ ------------------ ------------ ------------------
+IAPDB		   READ WRITE	      NO	   NORMAL
+
+=== 2. ALMACENAMIENTO Y CAPACIDAD ===
+
+TABLESPACE_NAME        TOTAL_MB   USADO_MB   LIBRE_MB	 USO_PCT
+-------------------- ---------- ---------- ---------- ----------
+TS_IA			    250       6.06     243.94	    2.43
+TS_INDICES		    200      35.63     164.38	   17.81
+TS_NEGOCIO		    400     100.06     299.94	   25.02
+
+=== 3. UMBRALES Y ESTADO DEL ESPACIO ===
+
+TABLESPACE_NAME 	USO_PCT AVISO	   CRITICO    ESTADO
+-------------------- ---------- ---------- ---------- ------------------
+TS_IA			   2.43 80	   90	      NORMAL
+TS_INDICES		  17.81 80	   90	      NORMAL
+TS_NEGOCIO		  25.02 80	   90	      NORMAL
+
+=== 4. CUENTAS DE SERVICIO ===
+
+USERNAME	     ACCOUNT_STATUS	       DEFAULT_TABLESPACE
+-------------------- ------------------------- --------------------
+SOLAR_APP	     OPEN		       TS_NEGOCIO
+SOLAR_OPS	     OPEN		       TS_NEGOCIO
+SOLAR_OWNER	     OPEN		       TS_NEGOCIO
+
+=== 5. SESIONES DE SOLARSUR ===
+
+SESIONES_TOTALES    ACTIVAS  INACTIVAS BLOQUEADAS
+---------------- ---------- ---------- ----------
+	       0	  0	     0		0
+
+=== 6. MANTENIMIENTO AUTOMATICO ===
+
+JOB_NAME		     ENABLED  STATE		  RUN_COUNT FAILURE_COUNT PROXIMA_EJECUCION
+---------------------------- -------- ------------------ ---------- ------------- -------------------------
+JOB_SOLAR_ESTADISTICAS	     TRUE     SCHEDULED 		  1		0 26/12/2026 03:00:00
+
+=== 7. ULTIMAS EJECUCIONES ===
+
+JOB_NAME		     STATUS		 ERROR# INICIO		       DURACION
+---------------------------- --------------- ---------- ---------------------- -------------------------
+JOB_SOLAR_ESTADISTICAS	     SUCCEEDED		      0 25/12/2026 09:53:16    +000 00:00:02
+
+=== 8. INTEGRIDAD DE LOS OBJETOS ===
+
+OBJETOS_INVALIDOS
+-----------------
+		0
+
+RESTRICCIONES_DESHABILITADAS
+----------------------------
+			   0
+
+INDICES_INUTILIZABLES
+---------------------
+		    0
+
+=== 9. ESPACIO POR SEGMENTOS DE SOLAR_OWNER ===
+
+TABLESPACE_NAME       SEGMENTOS 	MB
+-------------------- ---------- ----------
+TS_INDICES		      8      29.56
+TS_NEGOCIO		      5      32.13
+
+  TOTAL_MB
+----------
+     61.69
+
+=== 10. ALERTAS ACTIVAS DE ALMACENAMIENTO ===
+
+ALERTAS_ACTIVAS
+---------------
+	      0
+
+============================================================
+FIN DEL INFORME DE SALUD
+============================================================
+
+=== E03.10 - MONITORIZACION CON SOLAR_OPS ===
+============================================================
+SOLARSUR - MONITORIZACION DE OPERACIONES
+============================================================
+=== Identidad de la sesion ===
+
+USUARIO              PDB
+-------------------- ---------------
+SOLAR_OPS            IAPDB
+=== Roles activos ===
+
+ROLE
+-------------------------
+ROL_SOLAR_OPS
+=== Privilegios efectivos del sistema ===
+
+PRIVILEGE
+-----------------------------------
+CREATE SESSION
+=== Capacidad de almacenamiento ===
+
+TABLESPACE_NAME        TOTAL_MB   LIBRE_MB    USO_PCT ESTADO
+-------------------- ---------- ---------- ---------- --------------------
+TS_IA                       250     243.94       2.43 NORMAL
+TS_INDICES                  200     164.38      17.81 NORMAL
+TS_NEGOCIO                  400     299.94      25.02 NORMAL
+=== Validacion de privilegios limitados ===
+PASS: monitorizacion de los tres tablespaces.
+PASS: sin privilegios amplios de la lista comprobada.
+=== Fin de monitorizacion ===
+RESULTADO E03: PASS

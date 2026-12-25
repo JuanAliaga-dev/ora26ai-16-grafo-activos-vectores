@@ -27,7 +27,7 @@ incorporarán al repositorio durante las fases de construcción.
 | RNF03 | Impacto exacto en 50 averías | Comparar conjuntos de activos y contratos con resultados esperados | T10 | F4 | evidencias/F4/exactitud.log |
 | RNF04 | Solución útil en al menos el 80 % del top 5 | Evaluar recuperación vectorial con conjunto de referencia independiente | T10 | F4 | evidencias/F4/calidad-vectorial.log |
 | RNF05 | 200000 activos y 15000 partes | Generador Python reproducible mediante semilla fija y carga por lotes | T5 | F2 | evidencias/F2/volumen.log |
-| RNF06 | Menos de 1 GB de datos | Separar tablespaces, establecer cuotas y medir segmentos | T5 | F2, F3 | evidencias/F3/almacenamiento.log |
+| RNF06 | Menos de 1 GB de datos | Separar tablespaces, establecer cuotas y medir segmentos | T5 | F2, F3 | [E03 - Verificada en F3](../evidencias/F3/almacenamiento.log) |
 | RNF07 | Confidencialidad de contratos y producción | Roles, mínimo privilegio y VPD por planta | T7 | F7 | evidencias/F7/accesos.log |
 | RNF08 | RPO máximo de 24 horas | Copias completas diarias y conservación de redo archivado | T9 | F8 | evidencias/F8/rpo.log |
 | RNF09 | RTO máximo de 4 horas | Restauración completa cronometrada y validación posterior | T9 | F8 | evidencias/F8/rto.log |

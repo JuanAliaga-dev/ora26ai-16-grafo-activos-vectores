@@ -43,6 +43,12 @@ echo "=== F1 - Instalacion de login.sql ==="
 docker cp login.sql "${ORACLE_CONTAINER}:/tmp/solarsur-login.sql"
 
 echo "=== F1 - Verificacion ==="
+bash scripts/verificar.sh --solo-f1
+
+echo "=== F2 y F3 - Modelo y operacion ==="
+bash scripts/desplegar-operacion.sh
+
+echo "=== Verificacion integral ==="
 bash scripts/verificar.sh
 
 echo "=== Despliegue finalizado correctamente ==="
